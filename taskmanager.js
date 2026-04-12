@@ -107,3 +107,23 @@ function addTask(columnId, taskObj) {
 
   updateTaskCounter();
 }
+
+function deleteTask(taskId) {
+  const card = document.querySelector('[data-id="' + taskId + '"]');
+
+  if (!card) {
+    return;
+  }
+
+  card.classList.add("fade-out");
+
+  card.addEventListener("animationend", function () {
+    card.remove();
+  });
+
+  tasks = tasks.filter(function (task) {
+    return task.id !== taskId;
+  });
+
+  updateTaskCounter();
+}
