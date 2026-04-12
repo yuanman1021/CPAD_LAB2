@@ -127,3 +127,24 @@ function deleteTask(taskId) {
 
   updateTaskCounter();
 }
+
+function editTask(taskId) {
+  const found = tasks.find(function (task) {
+    return task.id === taskId;
+  });
+
+  if (!found) {
+    return;
+  }
+
+  currentEditId = taskId;
+  currentColumn = found.column;
+
+  modalTitle.textContent = "Edit Task";
+  taskTitleInput.value = found.title;
+  taskDescriptionInput.value = found.description;
+  taskPriorityInput.value = found.priority;
+  taskDueDateInput.value = found.dueDate;
+
+  openModal();
+}
