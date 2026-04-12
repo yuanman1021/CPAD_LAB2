@@ -263,3 +263,55 @@ doneList.addEventListener("click", handleTaskListClick);
 todoList.addEventListener("dblclick", handleTitleDoubleClick);
 inprogressList.addEventListener("dblclick", handleTitleDoubleClick);
 doneList.addEventListener("dblclick", handleTitleDoubleClick);
+
+function handleTitleDoubleClick(event) {
+  const titleEl = event.target;
+
+  if (!titleEl.classList.contains("task-title")) {
+    return;
+  }
+
+  const card = titleEl.closest(".task-card");
+  if (!card) {
+    return;
+  }
+
+  const idStr = card.getAttribute("data-id");
+  const taskId = parseInt(idStr, 10);
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = titleEl.textContent;
+  input.classList.add("inline-edit-input");
+
+  card.replaceChild(input, titleEl);
+  input.focus();
+  input.select();
+
+  function commitEdit() {
+    const newTitle = input.value.trim();
+    const found = tasks.find(function (task) {
+      return task.id === taskId;
+    });
+
+    if (!found) {
+      return;
+    }
+
+    if (newTitle !== "") {
+      found.title = newTitle;
+    }
+
+    refreshColumn(found.column);
+  }
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      commitEdit();
+    }
+  });
+
+  input.addEventListener("blur", function () {
+    commitEdit();
+  });
+}
