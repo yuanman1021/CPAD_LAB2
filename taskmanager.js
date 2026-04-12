@@ -106,6 +106,7 @@ function addTask(columnId, taskObj) {
   }
 
   updateTaskCounter();
+  applyPriorityFilter();
 }
 
 function deleteTask(taskId) {
@@ -126,6 +127,7 @@ function deleteTask(taskId) {
   });
 
   updateTaskCounter();
+  applyPriorityFilter();
 }
 
 function editTask(taskId) {
