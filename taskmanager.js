@@ -255,3 +255,7 @@ function handleTaskListClick(event) {
     editTask(taskId);
   }
 }
+
+todoList.addEventListener("click", handleTaskListClick);
+inprogressList.addEventListener("click", handleTaskListClick);
+doneList.addEventListener("click", handleTaskListClick);
