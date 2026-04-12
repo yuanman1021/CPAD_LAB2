@@ -227,3 +227,12 @@ saveTaskBtn.addEventListener("click", function () {
 cancelTaskBtn.addEventListener("click", function () {
   closeModal();
 });
+
+addTaskButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    currentColumn = button.getAttribute("data-column");
+    currentEditId = null;
+    modalTitle.textContent = "Add Task";
+    openModal();
+  });
+});
