@@ -91,3 +91,19 @@ function createTaskCard(taskObj) {
 
   return li;
 }
+
+function addTask(columnId, taskObj) {
+  tasks.push(taskObj);
+
+  const card = createTaskCard(taskObj);
+
+  if (columnId === "todo") {
+    todoList.appendChild(card);
+  } else if (columnId === "inprogress") {
+    inprogressList.appendChild(card);
+  } else if (columnId === "done") {
+    doneList.appendChild(card);
+  }
+
+  updateTaskCounter();
+}
