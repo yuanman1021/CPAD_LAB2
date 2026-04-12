@@ -188,6 +188,8 @@ function refreshColumn(columnId) {
       listElement.appendChild(card);
     }
   });
+
+  applyPriorityFilter();
 }
 
 saveTaskBtn.addEventListener("click", function () {
