@@ -259,3 +259,7 @@ function handleTaskListClick(event) {
 todoList.addEventListener("click", handleTaskListClick);
 inprogressList.addEventListener("click", handleTaskListClick);
 doneList.addEventListener("click", handleTaskListClick);
+
+todoList.addEventListener("dblclick", handleTitleDoubleClick);
+inprogressList.addEventListener("dblclick", handleTitleDoubleClick);
+doneList.addEventListener("dblclick", handleTitleDoubleClick);
