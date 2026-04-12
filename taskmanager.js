@@ -369,3 +369,5 @@ function clearDoneTasks() {
     updateTaskCounter();
   }, doneTasks.length * 100 + 350);
 }
+
+clearDoneBtn.addEventListener("click", clearDoneTasks);
