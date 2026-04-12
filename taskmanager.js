@@ -26,3 +26,8 @@ const cancelTaskBtn = document.getElementById("cancelTaskBtn");
 
 const addTaskButtons = document.querySelectorAll(".add-task-btn");
 const clearDoneBtn = document.getElementById("clearDoneBtn");
+
+function updateTaskCounter() {
+  const count = tasks.length;
+  taskCounter.textContent = count === 1 ? "1 Task" : count + " Tasks";
+}
