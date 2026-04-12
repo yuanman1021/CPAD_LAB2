@@ -31,3 +31,16 @@ function updateTaskCounter() {
   const count = tasks.length;
   taskCounter.textContent = count === 1 ? "1 Task" : count + " Tasks";
 }
+
+function openModal() {
+  taskModal.classList.remove("hidden");
+}
+
+function closeModal() {
+  taskModal.classList.add("hidden");
+  taskTitleInput.value = "";
+  taskDescriptionInput.value = "";
+  taskPriorityInput.value = "high";
+  taskDueDateInput.value = "";
+  currentEditId = null;
+}
