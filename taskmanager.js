@@ -223,3 +223,7 @@ saveTaskBtn.addEventListener("click", function () {
 
   closeModal();
 });
+
+cancelTaskBtn.addEventListener("click", function () {
+  closeModal();
+});
