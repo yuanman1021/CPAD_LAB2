@@ -315,3 +315,25 @@ function handleTitleDoubleClick(event) {
     commitEdit();
   });
 }
+
+function applyPriorityFilter() {
+  const selected = priorityFilter.value;
+
+  const allCards = document.querySelectorAll(".task-card");
+
+  allCards.forEach(function (card) {
+    const idStr = card.getAttribute("data-id");
+    const taskId = parseInt(idStr, 10);
+
+    const found = tasks.find(function (task) {
+      return task.id === taskId;
+    });
+
+    if (!found) {
+      return;
+    }
+
+    const shouldHide = selected !== "all" && found.priority !== selected;
+    card.classList.toggle("is-hidden", shouldHide);
+  });
+}
