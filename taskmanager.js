@@ -166,3 +166,26 @@ function updateTask(taskId, updatedData) {
   refreshColumn(found.column);
   updateTaskCounter();
 }
+
+function refreshColumn(columnId) {
+  let listElement;
+
+  if (columnId === "todo") {
+    listElement = todoList;
+  } else if (columnId === "inprogress") {
+    listElement = inprogressList;
+  } else if (columnId === "done") {
+    listElement = doneList;
+  }
+
+  while (listElement.firstChild) {
+    listElement.removeChild(listElement.firstChild);
+  }
+
+  tasks.forEach(function (task) {
+    if (task.column === columnId) {
+      const card = createTaskCard(task);
+      listElement.appendChild(card);
+    }
+  });
+}
