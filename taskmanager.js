@@ -44,3 +44,50 @@ function closeModal() {
   taskDueDateInput.value = "";
   currentEditId = null;
 }
+
+function createTaskCard(taskObj) {
+  const li = document.createElement("li");
+  li.setAttribute("data-id", taskObj.id);
+  li.classList.add("task-card");
+
+  const titleSpan = document.createElement("span");
+  titleSpan.classList.add("task-title");
+  titleSpan.textContent = taskObj.title;
+
+  const descP = document.createElement("p");
+  descP.classList.add("task-desc");
+  descP.textContent = taskObj.description;
+
+  const priorityBadge = document.createElement("span");
+  priorityBadge.classList.add("priority-badge");
+  priorityBadge.classList.add(taskObj.priority);
+  priorityBadge.textContent = taskObj.priority;
+
+  const dueDateP = document.createElement("p");
+  dueDateP.classList.add("task-date");
+  dueDateP.textContent = "Due: " + taskObj.dueDate;
+
+  const actionsDiv = document.createElement("div");
+  actionsDiv.classList.add("task-actions");
+
+  const editBtn = document.createElement("button");
+  editBtn.setAttribute("data-action", "edit");
+  editBtn.setAttribute("data-id", taskObj.id);
+  editBtn.textContent = "Edit";
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.setAttribute("data-action", "delete");
+  deleteBtn.setAttribute("data-id", taskObj.id);
+  deleteBtn.textContent = "Delete";
+
+  actionsDiv.appendChild(editBtn);
+  actionsDiv.appendChild(deleteBtn);
+
+  li.appendChild(titleSpan);
+  li.appendChild(descP);
+  li.appendChild(priorityBadge);
+  li.appendChild(dueDateP);
+  li.appendChild(actionsDiv);
+
+  return li;
+}
