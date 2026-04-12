@@ -189,3 +189,37 @@ function refreshColumn(columnId) {
     }
   });
 }
+
+saveTaskBtn.addEventListener("click", function () {
+  const title = taskTitleInput.value.trim();
+  const description = taskDescriptionInput.value.trim();
+  const priority = taskPriorityInput.value;
+  const dueDate = taskDueDateInput.value;
+
+  if (title === "") {
+    alert("Task title cannot be empty.");
+    return;
+  }
+
+  if (currentEditId !== null) {
+    updateTask(currentEditId, {
+      title: title,
+      description: description,
+      priority: priority,
+      dueDate: dueDate
+    });
+  } else {
+    const newTask = {
+      id: nextTaskId++,
+      title: title,
+      description: description,
+      priority: priority,
+      dueDate: dueDate,
+      column: currentColumn
+    };
+
+    addTask(currentColumn, newTask);
+  }
+
+  closeModal();
+});
