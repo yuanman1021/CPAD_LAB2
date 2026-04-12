@@ -339,3 +339,33 @@ function applyPriorityFilter() {
 }
 
 priorityFilter.addEventListener("change", applyPriorityFilter);
+
+function clearDoneTasks() {
+  const doneTasks = tasks.filter(function (task) {
+    return task.column === "done";
+  });
+
+  doneTasks.forEach(function (task, index) {
+    const card = doneList.querySelector('[data-id="' + task.id + '"]');
+
+    if (!card) {
+      return;
+    }
+
+    setTimeout(function () {
+      card.classList.add("fade-out");
+
+      card.addEventListener("animationend", function () {
+        card.remove();
+      });
+    }, index * 100);
+  });
+
+  tasks = tasks.filter(function (task) {
+    return task.column !== "done";
+  });
+
+  setTimeout(function () {
+    updateTaskCounter();
+  }, doneTasks.length * 100 + 350);
+}
