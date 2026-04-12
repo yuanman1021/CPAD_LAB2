@@ -148,3 +148,21 @@ function editTask(taskId) {
 
   openModal();
 }
+
+function updateTask(taskId, updatedData) {
+  const found = tasks.find(function (task) {
+    return task.id === taskId;
+  });
+
+  if (!found) {
+    return;
+  }
+
+  found.title = updatedData.title;
+  found.description = updatedData.description;
+  found.priority = updatedData.priority;
+  found.dueDate = updatedData.dueDate;
+
+  refreshColumn(found.column);
+  updateTaskCounter();
+}
