@@ -337,3 +337,5 @@ function applyPriorityFilter() {
     card.classList.toggle("is-hidden", shouldHide);
   });
 }
+
+priorityFilter.addEventListener("change", applyPriorityFilter);
