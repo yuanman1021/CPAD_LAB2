@@ -206,6 +206,51 @@ function refreshColumn(columnId) {
   applyPriorityFilter();
 }
 
+function addSampleTasks() {
+  if (tasks.length > 0) {
+    return; // prevent duplicate if called again
+  }
+
+  const sampleTasks = [
+    {
+      id: nextTaskId++,
+      title: "Finish Assignment",
+      description: "Complete Lab 2 before deadline",
+      priority: "high",
+      dueDate: "2026-04-15",
+      column: "todo"
+    },
+    {
+      id: nextTaskId++,
+      title: "Study JavaScript",
+      description: "Review DOM manipulation",
+      priority: "medium",
+      dueDate: "2026-04-18",
+      column: "todo"
+    },
+    {
+      id: nextTaskId++,
+      title: "Build UI",
+      description: "Design task board layout",
+      priority: "low",
+      dueDate: "2026-04-20",
+      column: "inprogress"
+    },
+    {
+      id: nextTaskId++,
+      title: "Setup Project",
+      description: "Create HTML, CSS, JS files",
+      priority: "low",
+      dueDate: "2026-04-10",
+      column: "done"
+    }
+  ];
+
+  sampleTasks.forEach(function (task) {
+    addTask(task.column, task);
+  });
+}
+
 saveTaskBtn.addEventListener("click", function () {
   const title = taskTitleInput.value.trim();
   const description = taskDescriptionInput.value.trim();
@@ -390,3 +435,4 @@ function clearDoneTasks() {
 }
 
 clearDoneBtn.addEventListener("click", clearDoneTasks);
+addSampleTasks();
