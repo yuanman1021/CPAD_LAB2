@@ -20,6 +20,7 @@ const taskTitleInput = document.getElementById("taskTitle");
 const taskDescriptionInput = document.getElementById("taskDescription");
 const taskPriorityInput = document.getElementById("taskPriority");
 const taskDueDateInput = document.getElementById("taskDueDate");
+const taskStatusInput = document.getElementById("taskStatus");
 
 const saveTaskBtn = document.getElementById("saveTaskBtn");
 const cancelTaskBtn = document.getElementById("cancelTaskBtn");
@@ -42,6 +43,7 @@ function closeModal() {
   taskDescriptionInput.value = "";
   taskPriorityInput.value = "high";
   taskDueDateInput.value = "";
+  taskStatusInput.value = "todo";
   currentEditId = null;
 }
 
@@ -147,6 +149,7 @@ function editTask(taskId) {
   taskDescriptionInput.value = found.description;
   taskPriorityInput.value = found.priority;
   taskDueDateInput.value = found.dueDate;
+  taskStatusInput.value = found.column;
 
   openModal();
 }
@@ -160,13 +163,22 @@ function updateTask(taskId, updatedData) {
     return;
   }
 
+  const oldColumn = found.column;
+
   found.title = updatedData.title;
   found.description = updatedData.description;
   found.priority = updatedData.priority;
   found.dueDate = updatedData.dueDate;
+  found.column = updatedData.column;
 
-  refreshColumn(found.column);
+  refreshColumn(oldColumn);
+
+  if (oldColumn !== found.column) {
+    refreshColumn(found.column);
+  }
+
   updateTaskCounter();
+  applyPriorityFilter();
 }
 
 function refreshColumn(columnId) {
@@ -199,6 +211,7 @@ saveTaskBtn.addEventListener("click", function () {
   const description = taskDescriptionInput.value.trim();
   const priority = taskPriorityInput.value;
   const dueDate = taskDueDateInput.value;
+  const status = taskStatusInput.value;
 
   if (title === "") {
     alert("Task title cannot be empty.");
@@ -210,7 +223,8 @@ saveTaskBtn.addEventListener("click", function () {
       title: title,
       description: description,
       priority: priority,
-      dueDate: dueDate
+      dueDate: dueDate,
+      column: status
     });
   } else {
     const newTask = {
@@ -219,10 +233,10 @@ saveTaskBtn.addEventListener("click", function () {
       description: description,
       priority: priority,
       dueDate: dueDate,
-      column: currentColumn
+      column: status
     };
 
-    addTask(currentColumn, newTask);
+    addTask(status, newTask);
   }
 
   closeModal();
@@ -237,6 +251,7 @@ addTaskButtons.forEach(function (button) {
     currentColumn = button.getAttribute("data-column");
     currentEditId = null;
     modalTitle.textContent = "Add Task";
+    taskStatusInput.value = currentColumn;
     openModal();
   });
 });
